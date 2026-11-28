@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — OmShiva Studio</title>
+  <meta name="description" content="Selected works by OmShiva Studio: AI tools, apps, games and video." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN for prototyping; switch to Tailwind CLI for production) -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+
+  <!-- Lenis smooth scroll + Swiper -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="bg-ink text-white antialiased selection:bg-lime selection:text-ink">
+
+  <!-- ============ BACKGROUND GRID LINES ============ -->
+  <div class="grid-lines" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div></div>
+
+  <!-- ============ PRELOADER ============ -->
+  <div id="preloader" class="fixed inset-0 z-[10000] grid place-items-center bg-ink transition-opacity duration-700">
+    <div class="relative h-20 w-20">
+      <div class="absolute inset-0 rounded-full border-2 border-line"></div>
+      <div class="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-lime border-r-mint"></div>
+      <div class="absolute inset-0 grid place-items-center font-display text-xl font-bold text-accent">OS</div>
+    </div>
+  </div>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor cursor-ring" id="cursorRing"></div>
+  <div class="cursor cursor-dot" id="cursorDot"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header id="siteHeader" class="fixed inset-x-0 top-0 z-50 transition-all duration-500">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
+      <a href="index.html#home" class="font-display text-2xl font-bold tracking-tight">
+        OmShiva<span class="text-accent">.</span>
+      </a>
+      <nav class="hidden items-center gap-9 font-display text-sm lg:flex">
+        <a href="index.html#home" class="hover:text-lime transition">Home</a>
+        <a href="about.html" class="hover:text-lime transition">About</a>
+        <a href="services.html" class="hover:text-lime transition">Services</a>
+        <a href="portfolio.html" class="text-lime" aria-current="page">Portfolio</a>
+        <a href="index.html#pricing" class="hover:text-lime transition">Pricing</a>
+        <a href="index.html#blog" class="hover:text-lime transition">Blog</a>
+        <a href="contact.html" class="hover:text-lime transition">Contact</a>
+      </nav>
+      <a href="contact.html" class="btn-shine hidden rounded-full bg-accent px-6 py-3 font-display text-sm font-semibold text-ink lg:inline-flex">Download CV</a>
+      <button id="menuBtn" class="grid h-11 w-11 place-items-center rounded-full bg-accent text-ink lg:hidden" aria-label="Open menu">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden border-t border-line bg-ink/95 backdrop-blur lg:hidden">
+      <nav class="flex flex-col gap-1 px-4 py-4 font-display">
+        <a href="index.html#home" class="py-2">Home</a><a href="about.html" class="py-2">About</a>
+        <a href="services.html" class="py-2">Services</a><a href="portfolio.html" class="py-2">Portfolio</a>
+        <a href="index.html#pricing" class="py-2">Pricing</a><a href="index.html#blog" class="py-2">Blog</a>
+        <a href="contact.html" class="py-2">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="relative overflow-hidden pb-24 pt-48 text-center lg:pb-32 lg:pt-60">
+      <div class="pointer-events-none absolute left-1/2 top-20 h-96 w-96 -translate-x-1/2 rounded-full bg-mint/10 blur-3xl"></div>
+      <h1 class="anim-heading-3 relative font-display text-5xl font-bold sm:text-7xl">Our <span class="text-accent">portfolio</span></h1>
+      <nav class="fade-up relative mt-5 flex items-center justify-center gap-3 font-display text-sm" aria-label="Breadcrumb">
+        <a href="index.html" class="text-mute transition hover:text-lime">Home</a>
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+        <span>Portfolio</span>
+      </nav>
+    </section>
+
+    <!-- ============ PORTFOLIO GRID (rendered from assets/js/portfolio-data.js) ============ -->
+    <section class="pb-24 lg:pb-32">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="fade-up text-center"><div id="portfolioFilters" class="pf-filters" role="toolbar" aria-label="Filter works"></div></div>
+        <div id="portfolioGrid" class="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ============ CTA TICKER ============ -->
+    <section class="overflow-hidden border-y border-line py-10">
+      <a href="contact.html" class="flex w-max animate-marquee whitespace-nowrap font-display text-5xl font-bold uppercase sm:text-7xl">
+        <div class="flex items-center gap-10 pr-10" data-ticker>
+          <span class="text-accent">Ready to work together?</span><span class="text-transparent [-webkit-text-stroke:1px_#F0FF6C]">Let's talk</span><span class="text-mint">✦</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="pt-20">
+    <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div>
+        <a href="index.html#home" class="font-display text-2xl font-bold">OmShiva<span class="text-accent">.</span></a>
+        <p class="mt-4 text-sm text-mute">Designing digital products and brands with clarity, purpose and personality.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#" aria-label="Dribbble" class="grid h-10 w-10 place-items-center rounded-full border border-line text-sm transition hover:bg-lime hover:text-ink">Dr</a>
+          <a href="#" aria-label="Behance" class="grid h-10 w-10 place-items-center rounded-full border border-line text-sm transition hover:bg-lime hover:text-ink">Be</a>
+          <a href="#" aria-label="LinkedIn" class="grid h-10 w-10 place-items-center rounded-full border border-line text-sm transition hover:bg-lime hover:text-ink">in</a>
+          <a href="#" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full border border-line text-sm transition hover:bg-lime hover:text-ink">Ig</a>
+        </div>
+      </div>
+      <div><h4 class="font-display text-lg font-semibold">Quick Links</h4><ul class="mt-5 space-y-3 text-sm text-mute"><li><a href="index.html#home" class="hover:text-lime">Home</a></li><li><a href="index.html#about" class="hover:text-lime">About</a></li><li><a href="portfolio.html" class="hover:text-lime">Portfolio</a></li><li><a href="index.html#blog" class="hover:text-lime">Blog</a></li></ul></div>
+      <div><h4 class="font-display text-lg font-semibold">Services</h4><ul class="mt-5 space-y-3 text-sm text-mute"><li>Mobile App Design</li><li>UI/UX Design Systems</li><li>Branding &amp; Identity</li><li>Motion &amp; Video</li></ul></div>
+      <div><h4 class="font-display text-lg font-semibold">Newsletter</h4><p class="mt-5 text-sm text-mute">Design tips, once a month. No spam.</p>
+        <form class="mt-4 flex rounded-full border border-line p-1" onsubmit="event.preventDefault()"><input type="email" placeholder="Your email" class="min-w-0 flex-1 bg-transparent px-4 text-sm outline-none" /><button class="rounded-full bg-accent px-5 py-2 font-display text-sm font-semibold text-ink">Join</button></form>
+      </div>
+    </div>
+    <div class="mx-auto mt-16 flex max-w-7xl flex-wrap justify-between gap-4 border-t border-line px-4 py-8 text-sm text-mute sm:px-6 lg:px-8">
+      <p>© <span id="year"></span> OmShiva Studio. All rights reserved.</p>
+      <p>Designed with ✦ passion</p>
+    </div>
+  </footer>
+
+  <!-- ============ VIDEO MODAL ============ -->
+  <dialog id="videoModal" class="w-[92vw] max-w-4xl overflow-hidden rounded-3xl bg-black p-0 backdrop:bg-black/80 backdrop:backdrop-blur">
+    <button id="closeVideo" class="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-lime font-bold text-ink" aria-label="Close">✕</button>
+    <div class="aspect-video"><iframe id="videoFrame" class="h-full w-full" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  </dialog>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+  <script src="assets/js/portfolio-data.js"></script>
+  <script src="assets/js/portfolio.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
